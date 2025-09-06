@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Bites - Digital Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ff7b00, #ff5500);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ff3333;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        
+        .chef-login-btn {
+            background: white;
+            color: #ff7b00;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .chef-login-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .table-number-section {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+        }
+        
+        .table-input {
+            padding: 10px;
+            width: 100px;
+            border: 2px solid #ff7b00;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0 10px;
+        }
+        
+        .confirm-table-btn {
+            background: #ff7b00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .confirm-table-btn:hover {
+            background: #ff5500;
+        }
+        
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            background: white;
+            position: sticky;
+            top: 70px;
+            z-index: 90;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-btn {
+            padding: 8px 20px;
+            margin: 0 10px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            background: #ffdd99;
+        }
+        
+        .category-btn.active {
+            background: #ff7b00;
+            color: white;
+        }
+        
+        .menu-items {
+            padding: 30px 0;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff7b00;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-image {
+            height: 180px;
+            background-color: #f0f0f0;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .item-info {
+            padding: 15px;
+        }
+        
+        .item-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .item-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: #ff7b00;
+            font-size: 1.1rem;
+        }
+        
+        .add-to-cart {
+            background: #ff7b00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background: #ff5500;
+        }
+        
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -3px 0 15px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+            padding: 0 15px;
+        }
+        
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #ff7b00;
+            font-weight: bold;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: #ffdd99;
+        }
+        
+        .item-quantity {
+            margin: 0 10px;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff7b00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background: #ff5500;
+        }
+        
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 99;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            display: block;
+            animation: fadeInOut 3s ease;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: none;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .modal.active {
+            display: block;
+        }
+        
+        .modal-title {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ff7b00;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .modal-input:focus {
+            border-color: #ff7b00;
+            outline: none;
+        }
+        
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff7b00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .modal-btn:hover {
+            background: #ff5500;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .chef-dashboard {
+            padding: 20px;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-table {
+            font-weight: bold;
+            color: #ff7b00;
+        }
+        
+        .order-time {
+            color: #999;
+        }
+        
+        .order-items {
+            margin-bottom: 15px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .order-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .status-pending {
+            background: #fff4e6;
+            color: #ff7b00;
+        }
+        
+        .status-preparing {
+            background: #e6f7ff;
+            color: #0099ff;
+        }
+        
+        .status-ready {
+            background: #e6fffa;
+            color: #00cc99;
+        }
+        
+        .status-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-preparing {
+            background: #0099ff;
+            color: white;
+        }
+        
+        .btn-ready {
+            background: #00cc99;
+            color: white;
+        }
+        
+        .btn-complete {
+            background: #ff7b00;
+            color: white;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            10%, 90% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 300px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .categories {
+                top: 130px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="notification" id="notification">Item added to cart!</div>
+    
+    <!-- Chef Login Modal -->
+    <div class="modal" id="chefLoginModal">
+        <button class="modal-close" id="closeChefLogin">
+            <i class="fas fa-times"></i>
+        </button>
+        <h2 class="modal-title">Chef Login</h2>
+        <input type="text" class="modal-input" id="chefUsername" placeholder="Username">
+        <input type="password" class="modal-input" id="chefPassword" placeholder="Password">
+        <button class="modal-btn" id="loginChefBtn">Login</button>
+    </div>
+    
+    <!-- Table Number Modal -->
+    <div class="modal" id="tableModal">
+        <h2 class="modal-title">Enter Your Table Number</h2>
+        <input type="number" class="modal-input" id="tableNumber" placeholder="Table Number" min="1" max="50">
+        <button class="modal-btn" id="confirmTableBtn">Confirm</button>
+    </div>
+    
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                Savory Bites
+            </div>
+            <div class="header-actions">
+                <button class="chef-login-btn" id="chefLoginBtn">Chef Login</button>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Delicious Food, Delivered Fast</h1>
+            <p>Browse our menu and place your order directly from your table</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="table-number-section" id="tableSection">
+            <h2>Your Table: <span id="currentTable">Not set</span></h2>
+            <button class="confirm-table-btn" id="changeTableBtn">Change Table</button>
+        </div>
+        
+        <div class="categories">
+            <div class="container">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="starters">Starters</button>
+                <button class="category-btn" data-category="mains">Main Courses</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="drinks">Drinks</button>
+            </div>
+        </div>
+        
+        <div class="menu-items">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="items-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Chef Dashboard (Hidden by default) -->
+        <div class="chef-dashboard" id="chefDashboard" style="display: none;">
+            <h2 class="section-title">Chef Dashboard - Orders</h2>
+            <div id="ordersList">
+                <!-- Orders will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>Place Order</button>
+        </div>
+    </div>
+
+    <script>
+        // Menu data
+        const menuItems = [
+            {
+                id: 1,
+                name: "Garlic Bread",
+                description: "Toasted bread with garlic butter and herbs",
+                price: 4.99,
+                category: "starters",
+                image: "https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/classic_garlic_bread_84954_16x9.jpg"
+            },
+            {
+                id: 2,
+                name: "Mozzarella Sticks",
+                description: "Crispy fried mozzarella with marinara sauce",
+                price: 6.99,
+                category: "starters",
+                image: "https://smokinandgrillinwitab.com/wp-content/uploads/2024/09/iStock-183523810.jpg"
+            }
+            ,
+            {
+                id: 3,
+                name: "Grilled Chicken Salad",
+                description: "Fresh greens with grilled chicken and vinaigrette",
+                price: 12.99,
+                category: "mains",
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Beef Burger",
+                description: "Juicy beef patty with cheese and fresh vegetables",
+                price: 14.99,
+                category: "mains",
+                image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Margherita Pizza",
+                description: "Classic pizza with tomato, mozzarella and basil",
+                price: 16.99,
+                category: "mains",
+                image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Chocolate Cake",
+                description: "Rich chocolate cake with vanilla ice cream",
+                price: 7.99,
+                category: "desserts",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "Cheesecake",
+                description: "Creamy New York style cheesecake with berry sauce",
+                price: 8.99,
+                category: "desserts",
+                image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "Iced Coffee",
+                description: "Chilled coffee with cream and sugar",
+                price: 4.99,
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                name: "Fresh Lemonade",
+                description: "Homemade lemonade with mint",
+                price: 3.99,
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // DOM Elements
+        const menuGrid = document.getElementById('menuGrid');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const overlay = document.querySelector('.overlay');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartCount = document.querySelector('.cart-count');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const notification = document.getElementById('notification');
+        const chefLoginBtn = document.getElementById('chefLoginBtn');
+        const chefLoginModal = document.getElementById('chefLoginModal');
+        const closeChefLogin = document.getElementById('closeChefLogin');
+        const loginChefBtn = document.getElementById('loginChefBtn');
+        const chefDashboard = document.getElementById('chefDashboard');
+        const tableModal = document.getElementById('tableModal');
+        const confirmTableBtn = document.getElementById('confirmTableBtn');
+        const changeTableBtn = document.getElementById('changeTableBtn');
+        const currentTableEl = document.getElementById('currentTable');
+        const tableSection = document.getElementById('tableSection');
+        const ordersList = document.getElementById('ordersList');
+
+        // Application state
+        let cart = [];
+        let tableNumber = null;
+        let orders = [];
+        let isChefLoggedIn = false;
+
+        // Initialize the application
+        function init() {
+            // Show table modal on page load
+            setTimeout(() => {
+                tableModal.classList.add('active');
+                overlay.classList.add('active');
+            }, 500);
+            
+            // Initialize menu
+            initMenu();
+            updateCart();
+            
+            // Load orders from localStorage
+            const savedOrders = localStorage.getItem('restaurantOrders');
+            if (savedOrders) {
+                orders = JSON.parse(savedOrders);
+            }
+        }
+
+        // Initialize the menu
+        function initMenu() {
+            menuGrid.innerHTML = '';
+            menuItems.forEach(item => {
+                const menuItemElement = document.createElement('div');
+                menuItemElement.className = 'menu-item';
+                menuItemElement.innerHTML = `
+                    <div class="item-image" style="background-image: url('${item.image}')"></div>
+                    <div class="item-info">
+                        <h3 class="item-title">${item.name}</h3>
+                        <p class="item-desc">${item.description}</p>
+                        <div class="item-bottom">
+                            <span class="item-price">$${item.price.toFixed(2)}</span>
+                            <button class="add-to-cart" data-id="${item.id}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                menuGrid.appendChild(menuItemElement);
+            });
+            
+            // Add event listeners to Add to Cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (!tableNumber) {
+                        showNotification('Please set your table number first');
+                        tableModal.classList.add('active');
+                        overlay.classList.add('active');
+                        return;
+                    }
+                    
+                    const itemId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(itemId);
+                });
+            });
+        }
+        
+        // Add item to cart
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${item.name} added to cart!`);
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = '';
+                cart.forEach(item => {
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <div class="cart-item-image" style="background-image: url('${item.image}')"></div>
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-title">${item.name}</h3>
+                            <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span class="item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItemElement);
+                });
+                
+                checkoutBtn.disabled = false;
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.increase').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemId = parseInt(e.target.getAttribute('data-id'));
+                        increaseQuantity(itemId);
+                    });
+                });
+                
+                document.querySelectorAll('.decrease').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemId = parseInt(e.target.getAttribute('data-id'));
+                        decreaseQuantity(itemId);
+                    });
+                });
+            }
+            
+            // Update total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Increase item quantity
+        function increaseQuantity(itemId) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += 1;
+                updateCart();
+            }
+        }
+        
+        // Decrease item quantity
+        function decreaseQuantity(itemId) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity -= 1;
+                if (item.quantity === 0) {
+                    cart = cart.filter(i => i.id !== itemId);
+                }
+                updateCart();
+            }
+        }
+        
+        // Open cart
+        function openCart() {
+            cartSidebar.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close cart
+        function closeCartSidebar() {
+            cartSidebar.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Filter menu by category
+        function filterMenu(category) {
+            const menuItemElements = document.querySelectorAll('.menu-item');
+            
+            menuItemElements.forEach((item, index) => {
+                if (category === 'all' || menuItems[index].category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Place order
+        function placeOrder() {
+            if (cart.length === 0) return;
+            
+            const order = {
+                id: Date.now(),
+                table: tableNumber,
+                items: [...cart],
+                status: 'pending',
+                time: new Date().toLocaleTimeString()
+            };
+            
+            orders.push(order);
+            localStorage.setItem('restaurantOrders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            
+            showNotification('Order placed successfully!');
+            closeCartSidebar();
+            
+            // If chef is logged in, update the orders list
+            if (isChefLoggedIn) {
+                updateOrdersList();
+            }
+        }
+        
+        // Update orders list in chef dashboard
+        function updateOrdersList() {
+            ordersList.innerHTML = '';
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<div class="empty-cart">No orders yet</div>';
+                return;
+            }
+            
+            // Show only pending and preparing orders
+            const filteredOrders = orders.filter(order => order.status !== 'completed');
+            
+            filteredOrders.forEach(order => {
+                const orderElement = document.createElement('div');
+                orderElement.className = 'order-card';
+                orderElement.innerHTML = `
+                    <div class="order-header">
+                        <span class="order-table">Table ${order.table}</span>
+                        <span class="order-time">${order.time}</span>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>${item.quantity}x ${item.name}</span>
+                                <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">
+                        <div class="order-item">
+                            <strong>Total:</strong>
+                            <strong>$${order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}</strong>
+                        </div>
+                    </div>
+                    <div class="order-status">
+                        <span class="status-badge status-${order.status}">
+                            ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        </span>
+                        ${order.status === 'pending' ? 
+                            `<button class="status-btn btn-preparing" data-id="${order.id}">Start Preparing</button>` : 
+                        order.status === 'preparing' ? 
+                            `<button class="status-btn btn-ready" data-id="${order.id}">Mark as Ready</button>` : 
+                            `<button class="status-btn btn-complete" data-id="${order.id}">Complete Order</button>`
+                        }
+                    </div>
+                `;
+                ordersList.appendChild(orderElement);
+            });
+            
+            // Add event listeners to status buttons
+            document.querySelectorAll('.btn-preparing').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const orderId = parseInt(e.target.getAttribute('data-id'));
+                    updateOrderStatus(orderId, 'preparing');
+                });
+            });
+            
+            document.querySelectorAll('.btn-ready').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const orderId = parseInt(e.target.getAttribute('data-id'));
+                    updateOrderStatus(orderId, 'ready');
+                });
+            });
+            
+            document.querySelectorAll('.btn-complete').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const orderId = parseInt(e.target.getAttribute('data-id'));
+                    updateOrderStatus(orderId, 'completed');
+                });
+            });
+        }
+        
+        // Update order status
+        function updateOrderStatus(orderId, status) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = status;
+                localStorage.setItem('restaurantOrders', JSON.stringify(orders));
+                updateOrdersList();
+                
+                if (status === 'completed') {
+                    showNotification(`Order for Table ${order.table} completed!`);
+                }
+            }
+        }
+        
+        // Event Listeners
+        cartIcon.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartSidebar);
+        overlay.addEventListener('click', () => {
+            closeCartSidebar();
+            chefLoginModal.classList.remove('active');
+            tableModal.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        checkoutBtn.addEventListener('click', placeOrder);
+        
+        categoryBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                
+                // Update active button
+                categoryBtns.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Filter menu
+                filterMenu(category);
+            });
+        });
+        
+        // Chef login functionality
+        chefLoginBtn.addEventListener('click', () => {
+            chefLoginModal.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        closeChefLogin.addEventListener('click', () => {
+            chefLoginModal.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        loginChefBtn.addEventListener('click', () => {
+            const username = document.getElementById('chefUsername').value;
+            const password = document.getElementById('chefPassword').value;
+            
+            if (username === 'shravan' && password === '1234567') {
+                isChefLoggedIn = true;
+                chefDashboard.style.display = 'block';
+                document.querySelector('.menu-items').style.display = 'none';
+                document.querySelector('.categories').style.display = 'none';
+                tableSection.style.display = 'none';
+                chefLoginModal.classList.remove('active');
+                overlay.classList.remove('active');
+                updateOrdersList();
+                showNotification('Chef logged in successfully!');
+            } else {
+                showNotification('Invalid credentials. Please try again.');
+            }
+        });
+        
+        // Table number functionality
+        confirmTableBtn.addEventListener('click', () => {
+            const tableInput = document.getElementById('tableNumber').value;
+            if (tableInput && tableInput > 0) {
+                tableNumber = parseInt(tableInput);
+                currentTableEl.textContent = tableNumber;
+                tableModal.classList.remove('active');
+                overlay.classList.remove('active');
+                showNotification(`Table number set to ${tableNumber}`);
+            } else {
+                showNotification('Please enter a valid table number');
+            }
+        });
+        
+        changeTableBtn.addEventListener('click', () => {
+            tableModal.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
